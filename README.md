@@ -2,6 +2,14 @@
 
 Plugin tema **Filament v5** bergaya Editorial Studio — siap dipakai ulang di proyek Laravel + Filament v5 lainnya hanya dengan 1 baris `->plugin(StudioThemePlugin::make())`.
 
+## Preview
+
+### Admin Dashboard Theme
+![Filament Studio Theme — Dashboard Preview](art/theme-preview.jpg)
+
+### Optional Studio Split Login Page
+![Filament Studio Theme — Studio Login Preview](art/login-preview.jpg)
+
 ## Fitur Desain yang Disertakan
 
 - **Customizable Dark Full-Height Sidebar**: sidebar gelap penuh dari pojok kiri atas hingga bawah, bebas scrollbar visual, warna background & active item bisa dikustomisasi langsung lewat fluent API.
