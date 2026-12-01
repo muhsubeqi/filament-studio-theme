@@ -86,6 +86,8 @@ public function panel(Panel $panel): Panel
         ->plugin(
             StudioThemePlugin::make()
                 ->brandName(fn (): string => config('app.name'))
+                ->brandLogo(asset('images/logo.svg'))
+                ->collapsedBrandLogo(asset('images/logo-mark.svg'))
                 ->brandSubtitle('Admin Studio')
                 ->sidebarWidth('16.5rem')
                 ->sidebarBackground('#0f172a')
@@ -114,11 +116,19 @@ public function panel(Panel $panel): Panel
 }
 ```
 
+## Native Filament Panel Overrides
+
+Any standard Filament panel configuration you define in your `PanelProvider` (`->brandName()`, `->brandLogo()`, `->brandLogoHeight()`, `->colors()`, `->font()`, `->maxContentWidth()`, `->sidebarWidth()`, `->globalSearchKeyBindings()`) is automatically respected — Studio Theme will not overwrite your existing panel settings unless you explicitly pass the corresponding option on `StudioThemePlugin::make()`.
+
+When you use Filament's native `->brandLogo()` and collapse the sidebar, Studio Theme automatically displays a crisp brand monogram (derived from `brandName`) in the collapsed rail — or you can specify a dedicated square icon via `->collapsedBrandLogo(...)`.
+
 ## Configuration Reference
 
 | Method | Default | Description |
 | :--- | :--- | :--- |
-| `->brandName(string\|Closure $name)` | `config('app.name')` | Brand title in the sidebar header and login page. |
+| `->brandName(string\|Closure\|Htmlable $name)` | Panel `brandName()` / `config('app.name')` | Brand title in the sidebar header and login page. |
+| `->brandLogo(string\|Closure\|Htmlable\|null $logo)` | Built-in SVG icon | Custom logo image URL (`asset(...)` / `Storage::url(...)`), `Closure`, `View`, or `HtmlString` (inline SVG). |
+| `->collapsedBrandLogo(string\|Closure\|Htmlable\|null $logo)` | Falls back to `brandLogo()` | Optional separate icon/mark for the collapsed sidebar rail (`40×40px`). |
 | `->brandSubtitle(?string $subtitle)` | `null` (hidden) | Optional monospace subtitle under the brand title & login badge. Hidden when omitted. |
 | `->sidebarWidth(string $width)` | `'16.5rem'` | Desktop expanded sidebar width. |
 | `->sidebarBackground(string $color)` | `'#0c0a09'` | Sidebar background color (expanded and collapsed). |

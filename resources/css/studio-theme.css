@@ -45,6 +45,32 @@ html.fi.dark body.fi-body {
     color: #3b82f6;
 }
 
+.es-brand-img {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 0.375rem;
+}
+
+.es-brand-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.es-auth-panel-logo {
+    height: 2rem;
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+}
+
+.fi-body-has-topbar .fi-sidebar-header .fi-logo {
+    color: #ffffff;
+}
+
 .es-brand-text {
     display: flex;
     flex-direction: column;
@@ -88,6 +114,27 @@ html.fi.dark body.fi-body {
     width: 1.5rem;
     height: 1.5rem;
     color: #3b82f6;
+}
+
+.es-brand-collapsed-img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+    border-radius: 0.375rem;
+}
+
+.es-brand-collapsed-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.es-brand-collapsed-monogram {
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #ffffff;
 }
 
 @media (min-width: 1024px) {

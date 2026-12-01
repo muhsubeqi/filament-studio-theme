@@ -10,17 +10,24 @@ use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentIcon;
 use Filament\View\PanelsIconAlias;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
 use Muhsubeqi\FilamentStudioTheme\Auth\StudioLogin;
+use ReflectionException;
+use ReflectionProperty;
 
 class StudioThemePlugin implements Plugin
 {
-    protected string|Closure|null $brandName = null;
+    protected string|Closure|Htmlable|null $brandName = null;
+
+    protected string|Closure|Htmlable|null $brandLogo = null;
+
+    protected string|Closure|Htmlable|null $collapsedBrandLogo = null;
 
     protected ?string $brandSubtitle = null;
 
-    protected string $sidebarWidth = '16.5rem';
+    protected ?string $sidebarWidth = null;
 
     protected ?string $sidebarBackground = null;
 
@@ -85,9 +92,31 @@ class StudioThemePlugin implements Plugin
         return 'studio-theme';
     }
 
-    public function brandName(string|Closure $name): static
+    public function brandName(string|Closure|Htmlable $name): static
     {
         $this->brandName = $name;
+
+        return $this;
+    }
+
+    /**
+     * Set a custom logo image URL, Closure, View, or HtmlString (inline SVG)
+     * displayed in the sidebar header and Studio Login page.
+     */
+    public function brandLogo(string|Closure|Htmlable|null $logo): static
+    {
+        $this->brandLogo = $logo;
+
+        return $this;
+    }
+
+    /**
+     * Optionally set a separate logo icon for the collapsed sidebar rail.
+     * Falls back to brandLogo() when omitted.
+     */
+    public function collapsedBrandLogo(string|Closure|Htmlable|null $logo): static
+    {
+        $this->collapsedBrandLogo = $logo;
 
         return $this;
     }
@@ -212,13 +241,79 @@ class StudioThemePlugin implements Plugin
         return $this;
     }
 
-    public function resolveBrandName(): string
+    public function resolveBrandName(?Panel $panel = null): string|Htmlable
     {
         if ($this->brandName instanceof Closure) {
-            return (string) ($this->brandName)();
+            return ($this->brandName)();
         }
 
-        return $this->brandName ?? (string) config('app.name', 'Laravel');
+        if ($this->brandName !== null) {
+            return $this->brandName;
+        }
+
+        $panel ??= filament()->getCurrentOrDefaultPanel();
+
+        if ($panel !== null) {
+            return $panel->getBrandName();
+        }
+
+        return (string) config('app.name', 'Laravel');
+    }
+
+    public function resolveBrandLogo(): string|Htmlable|null
+    {
+        if ($this->brandLogo instanceof Closure) {
+            return ($this->brandLogo)();
+        }
+
+        return $this->brandLogo;
+    }
+
+    public function resolveCollapsedBrandLogo(): string|Htmlable|null
+    {
+        if ($this->collapsedBrandLogo instanceof Closure) {
+            return ($this->collapsedBrandLogo)();
+        }
+
+        return $this->collapsedBrandLogo ?? $this->resolveBrandLogo();
+    }
+
+    /**
+     * Returns the custom brandLogo configured directly on the Filament Panel,
+     * ignoring Studio Theme's own default brand-logo view.
+     */
+    public function getPanelCustomBrandLogo(?Panel $panel = null): string|Htmlable|null
+    {
+        $panel ??= filament()->getCurrentOrDefaultPanel();
+
+        if ($panel === null) {
+            return null;
+        }
+
+        $logo = $panel->getBrandLogo();
+
+        if ($logo instanceof View && $logo->name() === 'filament-studio-theme::brand-logo') {
+            return null;
+        }
+
+        return $logo;
+    }
+
+    public function resolveBrandInitials(?Panel $panel = null): string
+    {
+        $name = trim(strip_tags((string) $this->resolveBrandName($panel)));
+
+        if ($name === '') {
+            return 'A';
+        }
+
+        $words = preg_split('/(?<=[a-z])(?=[A-Z])|[\s\-_]+/', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        if (count($words) >= 2) {
+            return mb_strtoupper(mb_substr($words[0], 0, 1).mb_substr($words[1], 0, 1));
+        }
+
+        return mb_strtoupper(mb_substr($name, 0, 2));
     }
 
     public function getBrandSubtitle(): ?string
@@ -279,33 +374,71 @@ class StudioThemePlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        $panel
-            ->font('Plus Jakarta Sans')
-            ->colors([
-                'primary' => Color::Blue,
-                'gray' => Color::Stone,
-            ])
-            ->sidebarWidth($this->sidebarWidth)
-            ->sidebarCollapsibleOnDesktop()
-            ->globalSearchKeyBindings(['command+k', 'ctrl+k']);
+        if (! $panel->hasCustomFontFamily()) {
+            $panel->font('Plus Jakarta Sans');
+        }
 
-        if ($this->fullContentWidth) {
+        $existingColors = $panel->getColors();
+        $defaultColors = [];
+
+        if (! array_key_exists('primary', $existingColors)) {
+            $defaultColors['primary'] = Color::Blue;
+        }
+
+        if (! array_key_exists('gray', $existingColors)) {
+            $defaultColors['gray'] = Color::Stone;
+        }
+
+        if ($defaultColors !== []) {
+            $panel->colors($defaultColors);
+        }
+
+        if ($this->sidebarWidth !== null) {
+            $panel->sidebarWidth($this->sidebarWidth);
+        } elseif ($panel->getSidebarWidth() === '20rem') {
+            $panel->sidebarWidth('16.5rem');
+        }
+
+        $panel->sidebarCollapsibleOnDesktop();
+
+        if ($panel->getGlobalSearchKeyBindings() === []) {
+            $panel->globalSearchKeyBindings(['command+k', 'ctrl+k']);
+        }
+
+        if ($this->fullContentWidth && ($panel->getMaxContentWidth() === null)) {
             $panel->maxContentWidth(Width::Full);
         }
 
         if ($this->useBrandLogos) {
-            $panel
-                ->brandLogo(fn (): View => view('filament-studio-theme::brand-logo', [
-                    'brandName' => $this->resolveBrandName(),
+            $shouldRegisterStudioBrandLogo = $this->brandLogo !== null || ! $this->panelHasBrandLogo($panel);
+
+            if ($shouldRegisterStudioBrandLogo) {
+                $panel->brandLogo(fn (): View => view('filament-studio-theme::brand-logo', [
+                    'brandName' => $this->resolveBrandName($panel),
                     'brandSubtitle' => $this->brandSubtitle,
-                ]))
-                ->brandLogoHeight('2rem')
-                ->renderHook(
-                    PanelsRenderHook::SIDEBAR_LOGO_BEFORE,
-                    fn (): View => view('filament-studio-theme::brand-logo-collapsed', [
-                        'brandName' => $this->resolveBrandName(),
-                    ]),
-                );
+                    'brandLogo' => $this->resolveBrandLogo(),
+                ]));
+
+                if ($panel->getBrandLogoHeight() === null) {
+                    $panel->brandLogoHeight('2rem');
+                }
+            }
+
+            $panel->renderHook(
+                PanelsRenderHook::SIDEBAR_LOGO_BEFORE,
+                function () use ($panel): View {
+                    $hasPanelCustomBrandLogo = $this->getPanelCustomBrandLogo($panel) !== null;
+
+                    return view('filament-studio-theme::brand-logo-collapsed', [
+                        'brandName' => $this->resolveBrandName($panel),
+                        'brandLogo' => $this->resolveCollapsedBrandLogo(),
+                        'brandInitials' => $this->resolveBrandInitials($panel),
+                        'useMonogram' => $this->collapsedBrandLogo === null
+                            && $this->brandLogo === null
+                            && $hasPanelCustomBrandLogo,
+                    ]);
+                },
+            );
         }
 
         if ($this->studioLoginPage === true) {
@@ -326,6 +459,21 @@ class StudioThemePlugin implements Plugin
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString("<style>:root {{$customCssVariables}}</style>"),
             );
+        }
+    }
+
+    /**
+     * Check whether the user configured brandLogo() directly on the Panel
+     * without prematurely evaluating a Closure during panel registration.
+     */
+    protected function panelHasBrandLogo(Panel $panel): bool
+    {
+        try {
+            $property = new ReflectionProperty($panel, 'brandLogo');
+
+            return $property->getValue($panel) !== null;
+        } catch (ReflectionException) {
+            return $panel->getBrandLogo() !== null;
         }
     }
 
