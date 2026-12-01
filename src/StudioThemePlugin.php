@@ -65,6 +65,8 @@ class StudioThemePlugin implements Plugin
 
     protected ?string $loginFooterNote = null;
 
+    protected ?string $loginAsideFooterNote = null;
+
     /**
      * @var array<int, array{title: string, description: string}>
      */
@@ -222,6 +224,7 @@ class StudioThemePlugin implements Plugin
         array $highlights = [],
         ?string $cardEyebrow = null,
         ?string $footerNote = null,
+        ?string $asideFooterNote = null,
     ): static {
         $this->loginEyebrow = $eyebrow;
         $this->loginHeadline = $headline;
@@ -229,6 +232,7 @@ class StudioThemePlugin implements Plugin
         $this->loginHighlights = $highlights;
         $this->loginCardEyebrow = $cardEyebrow;
         $this->loginFooterNote = $footerNote;
+        $this->loginAsideFooterNote = $asideFooterNote;
 
         return $this;
     }
@@ -323,7 +327,7 @@ class StudioThemePlugin implements Plugin
 
     public function getLoginEyebrow(): string
     {
-        return $this->loginEyebrow ?? 'Admin Workspace';
+        return $this->loginEyebrow ?? 'Workspace';
     }
 
     public function getLoginHeadline(): string
@@ -338,12 +342,17 @@ class StudioThemePlugin implements Plugin
 
     public function getLoginCardEyebrow(): string
     {
-        return $this->loginCardEyebrow ?? 'Administrator Portal';
+        return $this->loginCardEyebrow ?? 'Account Access';
     }
 
     public function getLoginFooterNote(): string
     {
-        return $this->loginFooterNote ?? 'Admin sessions are protected by encrypted authentication and login rate limiting.';
+        return $this->loginFooterNote ?? 'Sessions are protected by encrypted authentication and login rate limiting.';
+    }
+
+    public function getLoginAsideFooterNote(): string
+    {
+        return $this->loginAsideFooterNote ?? 'Secure Access';
     }
 
     /**

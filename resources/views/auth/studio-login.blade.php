@@ -60,7 +60,7 @@
 
         <div class="es-auth-z es-auth-aside-footer">
             <span>&copy; {{ date('Y') }} {{ $brandName }}</span>
-            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6875rem; color: #a8a29e;">Administrator Access Only</span>
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.6875rem; color: #a8a29e;">{{ $plugin->getLoginAsideFooterNote() }}</span>
         </div>
     </aside>
 

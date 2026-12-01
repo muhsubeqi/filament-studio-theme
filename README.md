@@ -144,7 +144,7 @@ When you use Filament's native `->brandLogo()` and collapse the sidebar, Studio 
 | `->topbarBackground(string $color)` | `'rgba(255, 255, 255, 0.92)'` | Topbar background color. |
 | `->contentBackground(string $color)` | `'#f9fafb'` | Main content area background color. |
 | `->studioLogin(bool\|string $login = true)` | `false` | `false` keeps Filament's default login; `true` enables `StudioLogin`; or pass a custom `Login::class`. |
-| `->loginCopy(...)` | Built-in English copy | Customize `eyebrow`, `headline`, `description`, `highlights`, `cardEyebrow`, and `footerNote`. |
+| `->loginCopy(...)` | Built-in English copy | Customize `eyebrow`, `headline`, `description`, `highlights`, `cardEyebrow`, `footerNote`, and `asideFooterNote`. |
 | `->backHomeUrl(?string $url, string $label)` | `null` (hidden) | Optional back link URL and label on the login page. Hidden when omitted. |
 | `->brandLogos(bool $condition = true)` | `true` | Use built-in expanded & collapsed sidebar logo views. |
 | `->doubleChevronIcons(bool $condition = true)` | `true` | Use `heroicon-o-chevron-double-left` / `right` for sidebar collapse/expand. |

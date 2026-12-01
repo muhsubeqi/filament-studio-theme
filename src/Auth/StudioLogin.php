@@ -21,7 +21,7 @@ class StudioLogin extends Login
     #[Unexposed]
     public function getTitle(): string|Htmlable
     {
-        return 'Admin Sign In';
+        return 'Sign In';
     }
 
     #[Unexposed]
@@ -31,7 +31,7 @@ class StudioLogin extends Login
             return parent::getHeading();
         }
 
-        return 'Sign in to Admin Panel';
+        return 'Sign in to your account';
     }
 
     #[Unexposed]
@@ -41,7 +41,7 @@ class StudioLogin extends Login
             return parent::getSubheading();
         }
 
-        return 'Enter your administrator credentials to continue.';
+        return 'Enter your credentials to continue.';
     }
 
     #[Unexposed]
@@ -54,7 +54,7 @@ class StudioLogin extends Login
     {
         return TextInput::make('email')
             ->label('Email Address')
-            ->placeholder('admin@example.com')
+            ->placeholder('you@example.com')
             ->email()
             ->required()
             ->autocomplete('username')
