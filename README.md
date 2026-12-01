@@ -44,6 +44,13 @@ Publish the Filament assets:
 php artisan filament:assets
 ```
 
+To update to the latest version later:
+
+```bash
+composer update muhsubeqi/filament-studio-theme
+php artisan filament:assets
+```
+
 ## Usage
 
 ### Quick Start
@@ -145,16 +152,27 @@ When you use Filament's native `->brandLogo()` and collapse the sidebar, Studio 
 
 ## Publishing Assets (Optional)
 
-Publish the stylesheet or Blade views if you want full manual control:
+Publish the stylesheet if you want full manual CSS control:
 
 ```bash
 php artisan vendor:publish --tag=studio-theme-css
+```
+
+Publish the Blade views if you want to customize the logo, user menu, or login templates:
+
+```bash
 php artisan vendor:publish --tag=studio-theme-views
 ```
 
 ## Troubleshooting
 
-- **Theme styles not appearing**: Run `php artisan filament:assets` and `php artisan optimize:clear`, then hard-refresh your browser (`Ctrl+Shift+R`).
+- **Theme styles not appearing**: Refresh Filament assets and clear caches, then hard-refresh your browser (`Ctrl+Shift+R`):
+
+```bash
+php artisan filament:assets
+php artisan optimize:clear
+```
+
 - **Disable dark mode**: Chain `->darkMode(false)` on your Filament panel configuration.
 
 ## License
