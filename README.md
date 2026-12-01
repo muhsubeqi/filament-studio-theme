@@ -1,6 +1,10 @@
-# Filament Studio Theme (`muhsubeqi/filament-studio-theme`)
+# Filament Studio Theme
 
-Plugin tema **Filament v5** bergaya Editorial Studio — siap dipakai ulang di proyek Laravel + Filament v5 lainnya hanya dengan 1 baris `->plugin(StudioThemePlugin::make())`.
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/muhsubeqi/filament-studio-theme.svg?style=flat-square)](https://packagist.org/packages/muhsubeqi/filament-studio-theme)
+[![Total Downloads](https://img.shields.io/packagist/dt/muhsubeqi/filament-studio-theme.svg?style=flat-square)](https://packagist.org/packages/muhsubeqi/filament-studio-theme)
+[![License](https://img.shields.io/packagist/l/muhsubeqi/filament-studio-theme.svg?style=flat-square)](LICENSE)
+
+A clean, modern **Editorial Studio theme plugin for Filament v5** featuring a customizable full-height dark sidebar, precision collapsed icon rail, refined glass topbar with left-aligned global search, borderless desktop user profile, and an optional split-screen login page.
 
 ## Preview
 
@@ -10,65 +14,41 @@ Plugin tema **Filament v5** bergaya Editorial Studio — siap dipakai ulang di p
 ### Optional Studio Split Login Page
 ![Filament Studio Theme — Studio Login Preview](art/login-preview.jpg)
 
-## Fitur Desain yang Disertakan
+## Features
 
-- **Customizable Dark Full-Height Sidebar**: sidebar gelap penuh dari pojok kiri atas hingga bawah, bebas scrollbar visual, warna background & active item bisa dikustomisasi langsung lewat fluent API.
-- **Precision Collapsed Icon Rail (`4.5rem`)**: saat sidebar di-collapse di desktop, setiap menu tampil sebagai tile kotak `40×40px` rapi lengkap dengan indikator titik amber saat ada badge notifikasi.
-- **Refined Glass Topbar & Tombol Collapse `<<` / `>>`**: topbar warm-white translucent (`backdrop-filter`), tombol collapse/expand kotak `36×36px` (`0.625rem`) dengan ikon `chevron-double-left` / `chevron-double-right` & micro-animation geser arah.
-- **Left-Aligned Global Search & Borderless Desktop User Profile**: kolom pencarian (`Ctrl+K` / `Cmd+K`) berada rapi di sebelah kanan tombol collapse, sementara di kanan tampil profil user (Avatar + Nama + Email + Chevron) tanpa kotak pill.
-- **Warm Editorial Canvas (`#faf9f6`)**: kartu stat, section, tab, dan tabel dengan sudut `1rem`, hairline border `#e7e5e4`, tipografi **Plus Jakarta Sans**, dan tombol primary **Cobalt Blue (`#1d4ed8`)**.
-- **Opsional Studio Split Login Page**: halaman login 2 kolom yang teksnya bisa dikustomisasi penuh.
+- **Customizable Full-Height Dark Sidebar**: Scrollbar-free dark sidebar (`#0c0a09` by default) with fluent API methods to customize the sidebar background and active item colors.
+- **Precision Collapsed Icon Rail (`4.5rem`)**: Clean `40×40px` square icon tiles with subtle active rings and amber dot indicators for badged items.
+- **Refined Topbar & Double-Chevron Toggle**: Translucent glass topbar, crisp `36×36px` collapse/expand button (`«` / `»`) with directional micro-animation, and left-aligned Global Search (`Ctrl+K` / `Cmd+K`).
+- **Borderless Desktop User Profile**: Displays the user's avatar, name, email, and chevron directly in the desktop topbar (stays compact on mobile).
+- **Filament-Default Light Canvas**: Respects Filament's clean light neutral canvas and topbar by default, with optional `->contentBackground()` and `->topbarBackground()` customization.
+- **Optional Split-Screen Studio Login**: Built-in English two-column login page that can be disabled (default Filament login), enabled (`->studioLogin()`), or replaced with your own custom `Login` class.
+- **Zero Vite Setup Required**: Registers its standalone stylesheet automatically via `FilamentAsset`.
 
----
+## Requirements
 
-## Persyaratan
-
-- PHP `^8.3` / `8.4`
+- PHP `^8.3`
 - Laravel `12` / `13`
 - Filament `^5.0`
 
----
+## Installation
 
-## Cara Instalasi di Proyek Filament Lain
-
-### Opsi A — Via Local Path Repository
-
-1. Salin folder `filament-studio-theme/` ke proyek tujuan (mis. `packages/filament-studio-theme/`).
-2. Tambahkan blok `repositories` di `composer.json` proyek tujuan:
-
-```json
-"repositories": [
-    {
-        "type": "path",
-        "url": "packages/filament-studio-theme",
-        "options": {
-            "symlink": true
-        }
-    }
-]
-```
-
-3. Install paket dan publish aset Filament:
-
-```bash
-composer require muhsubeqi/filament-studio-theme:@dev
-php artisan filament:assets
-```
-
-### Opsi B — Via GitHub / Packagist
-
-Jika sudah di-push ke GitHub (`https://github.com/muhsubeqi/filament-studio-theme.git`) atau dipublikasikan ke Packagist:
+Install the package via Composer:
 
 ```bash
 composer require muhsubeqi/filament-studio-theme
+```
+
+Publish the Filament assets:
+
+```bash
 php artisan filament:assets
 ```
 
----
+## Usage
 
-## Cara Penggunaan
+### Quick Start
 
-### 1. Penggunaan Minimal (Default)
+Register `StudioThemePlugin` in your `AdminPanelProvider`:
 
 ```php
 use Filament\Panel;
@@ -80,15 +60,18 @@ public function panel(Panel $panel): Panel
         ->default()
         ->id('admin')
         ->path('admin')
+        ->login()
         ->plugin(
             StudioThemePlugin::make()
-                ->brandName('NamaApp')
+                ->brandName('MyApp')
                 ->brandSubtitle('Admin Studio')
         );
 }
 ```
 
-### 2. Penggunaan Lengkap (Custom Warna Sidebar + Studio Login Page)
+### Full Configuration Example
+
+Customize sidebar/topbar/content colors and enable the optional split-screen Studio Login page:
 
 ```php
 use Filament\Panel;
@@ -113,6 +96,8 @@ public function panel(Panel $panel): Panel
                     text: '#ffffff',
                 )
                 ->accentColor('#059669', '#047857')
+                ->topbarBackground('rgba(255, 255, 255, 0.92)')
+                ->contentBackground('#f9fafb')
                 ->studioLogin()
                 ->loginCopy(
                     eyebrow: 'Operations Studio',
@@ -129,28 +114,28 @@ public function panel(Panel $panel): Panel
 }
 ```
 
----
+## Configuration Reference
 
-## Referensi API Konfigurasi
-
-| Method | Default | Deskripsi |
+| Method | Default | Description |
 | :--- | :--- | :--- |
-| `->brandName(string\|Closure $name)` | `config('app.name')` | Nama brand di logo sidebar & halaman login. |
-| `->brandSubtitle(string $subtitle)` | `'Admin Studio'` | Subjudul monospace kecil di bawah nama brand. |
-| `->sidebarWidth(string $width)` | `'16.5rem'` | Lebar sidebar saat terbuka di desktop. |
-| `->sidebarBackground(string $color)` | `'#0c0a09'` | Warna background sidebar (expanded & collapsed). |
-| `->sidebarActiveColor(string $background, ?string $border, ?string $icon, ?string $text)` | Cobalt soft | Warna background, border, ikon, dan teks item sidebar aktif. |
-| `->accentColor(string $color, ?string $hover)` | `'#1d4ed8'` | Warna aksen utama (tombol primary, focus ring search, hover ikon topbar). |
-| `->studioLogin(bool\|string $login = true)` | `false` | `false` = pakai login bawaan Filament (`->login()`); `true` = pakai halaman Studio Login (bahasa Inggris); `CustomLogin::class` = pakai kelas Login custom Anda sendiri. |
-| `->loginCopy(...)` | *(English default)* | Menyesuaikan `eyebrow`, `headline`, `description`, `highlights`, `cardEyebrow`, dan `footerNote` pada halaman login. |
-| `->backHomeUrl(?string $url, string $label)` | `url('/')` / `'Back to Home'` | URL & label tombol kembali pada halaman login. |
-| `->brandLogos(bool $condition = true)` | `true` | Memakai logo expanded & collapsed bawaan plugin. |
-| `->doubleChevronIcons(bool $condition = true)` | `true` | Mengganti ikon collapse/expand sidebar menjadi `chevron-double-left` & `chevron-double-right`. |
-| `->fullContentWidth(bool $condition = true)` | `true` | Mengatur `maxContentWidth(Width::Full)`. |
+| `->brandName(string\|Closure $name)` | `config('app.name')` | Brand title in the sidebar header and login page. |
+| `->brandSubtitle(string $subtitle)` | `'Admin Studio'` | Monospace subtitle displayed under the brand title. |
+| `->sidebarWidth(string $width)` | `'16.5rem'` | Desktop expanded sidebar width. |
+| `->sidebarBackground(string $color)` | `'#0c0a09'` | Sidebar background color (expanded and collapsed). |
+| `->sidebarActiveColor($background, $border, $icon, $text)` | Soft cobalt | Active navigation item colors (background, border, icon, text). |
+| `->accentColor(string $color, ?string $hover)` | `'#1d4ed8'` | Primary accent color for buttons, focus rings, and topbar hover states. |
+| `->topbarBackground(string $color)` | `'rgba(255, 255, 255, 0.92)'` | Topbar background color. |
+| `->contentBackground(string $color)` | `'#f9fafb'` | Main content area background color. |
+| `->studioLogin(bool\|string $login = true)` | `false` | `false` keeps Filament's default login; `true` enables `StudioLogin`; or pass a custom `Login::class`. |
+| `->loginCopy(...)` | Built-in English copy | Customize `eyebrow`, `headline`, `description`, `highlights`, `cardEyebrow`, and `footerNote`. |
+| `->backHomeUrl(?string $url, string $label)` | `url('/')` / `'Back to Home'` | Back link URL and label on the login page. |
+| `->brandLogos(bool $condition = true)` | `true` | Use built-in expanded & collapsed sidebar logo views. |
+| `->doubleChevronIcons(bool $condition = true)` | `true` | Use `heroicon-o-chevron-double-left` / `right` for sidebar collapse/expand. |
+| `->fullContentWidth(bool $condition = true)` | `true` | Sets `maxContentWidth(Width::Full)`. |
 
----
+## Publishing Assets (Optional)
 
-## Publish CSS atau Blade Views (Opsional)
+Publish the stylesheet or Blade views if you want full manual control:
 
 ```bash
 php artisan vendor:publish --tag=studio-theme-css
@@ -159,5 +144,9 @@ php artisan vendor:publish --tag=studio-theme-views
 
 ## Troubleshooting
 
-- **CSS tema belum muncul setelah install**: jalankan `php artisan filament:assets` dan `php artisan optimize:clear`, lalu hard-refresh browser (`Ctrl+Shift+R`).
-- **Ingin menonaktifkan Dark Mode di panel**: tambahkan `->darkMode(false)` pada `AdminPanelProvider`.
+- **Theme styles not appearing**: Run `php artisan filament:assets` and `php artisan optimize:clear`, then hard-refresh your browser (`Ctrl+Shift+R`).
+- **Disable dark mode**: Chain `->darkMode(false)` on your Filament panel configuration.
+
+## License
+
+The MIT License (MIT). Please see [LICENSE](LICENSE) for more information.
