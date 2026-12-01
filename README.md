@@ -119,7 +119,7 @@ public function panel(Panel $panel): Panel
 | Method | Default | Description |
 | :--- | :--- | :--- |
 | `->brandName(string\|Closure $name)` | `config('app.name')` | Brand title in the sidebar header and login page. |
-| `->brandSubtitle(string $subtitle)` | `'Admin Studio'` | Monospace subtitle displayed under the brand title. |
+| `->brandSubtitle(?string $subtitle)` | `null` (hidden) | Optional monospace subtitle under the brand title & login badge. Hidden when omitted. |
 | `->sidebarWidth(string $width)` | `'16.5rem'` | Desktop expanded sidebar width. |
 | `->sidebarBackground(string $color)` | `'#0c0a09'` | Sidebar background color (expanded and collapsed). |
 | `->sidebarActiveColor($background, $border, $icon, $text)` | Soft cobalt | Active navigation item colors (background, border, icon, text). |
@@ -128,7 +128,7 @@ public function panel(Panel $panel): Panel
 | `->contentBackground(string $color)` | `'#f9fafb'` | Main content area background color. |
 | `->studioLogin(bool\|string $login = true)` | `false` | `false` keeps Filament's default login; `true` enables `StudioLogin`; or pass a custom `Login::class`. |
 | `->loginCopy(...)` | Built-in English copy | Customize `eyebrow`, `headline`, `description`, `highlights`, `cardEyebrow`, and `footerNote`. |
-| `->backHomeUrl(?string $url, string $label)` | `url('/')` / `'Back to Home'` | Back link URL and label on the login page. |
+| `->backHomeUrl(?string $url, string $label)` | `null` (hidden) | Optional back link URL and label on the login page. Hidden when omitted. |
 | `->brandLogos(bool $condition = true)` | `true` | Use built-in expanded & collapsed sidebar logo views. |
 | `->doubleChevronIcons(bool $condition = true)` | `true` | Use `heroicon-o-chevron-double-left` / `right` for sidebar collapse/expand. |
 | `->fullContentWidth(bool $condition = true)` | `true` | Sets `maxContentWidth(Width::Full)`. |

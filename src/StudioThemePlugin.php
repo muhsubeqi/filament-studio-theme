@@ -18,7 +18,7 @@ class StudioThemePlugin implements Plugin
 {
     protected string|Closure|null $brandName = null;
 
-    protected string $brandSubtitle = 'Admin Studio';
+    protected ?string $brandSubtitle = null;
 
     protected string $sidebarWidth = '16.5rem';
 
@@ -92,7 +92,7 @@ class StudioThemePlugin implements Plugin
         return $this;
     }
 
-    public function brandSubtitle(string $subtitle): static
+    public function brandSubtitle(?string $subtitle): static
     {
         $this->brandSubtitle = $subtitle;
 
@@ -221,7 +221,7 @@ class StudioThemePlugin implements Plugin
         return $this->brandName ?? (string) config('app.name', 'Laravel');
     }
 
-    public function getBrandSubtitle(): string
+    public function getBrandSubtitle(): ?string
     {
         return $this->brandSubtitle;
     }
@@ -267,9 +267,9 @@ class StudioThemePlugin implements Plugin
         ];
     }
 
-    public function getBackHomeUrl(): string
+    public function getBackHomeUrl(): ?string
     {
-        return $this->backHomeUrl ?? url('/');
+        return $this->backHomeUrl;
     }
 
     public function getBackHomeLabel(): string

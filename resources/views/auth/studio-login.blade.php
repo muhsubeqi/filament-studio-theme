@@ -12,15 +12,27 @@
         <div class="es-auth-vignette" aria-hidden="true"></div>
 
         <div class="es-auth-z es-auth-topbar">
-            <a href="{{ $backHomeUrl }}" class="es-brand" style="text-decoration: none;">
-                <svg class="es-brand-icon" style="width: 2rem; height: 2rem;" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                    <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
-                    <path d="M11 10L7.5 14L11 18M17 10L20.5 14L17 18M15 8.5L13 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span class="es-brand-title" style="font-size: 1.125rem;">{{ $brandName }}</span>
-            </a>
+            @if (filled($backHomeUrl))
+                <a href="{{ $backHomeUrl }}" class="es-brand" style="text-decoration: none;">
+                    <svg class="es-brand-icon" style="width: 2rem; height: 2rem;" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
+                        <path d="M11 10L7.5 14L11 18M17 10L20.5 14L17 18M15 8.5L13 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="es-brand-title" style="font-size: 1.125rem;">{{ $brandName }}</span>
+                </a>
+            @else
+                <div class="es-brand">
+                    <svg class="es-brand-icon" style="width: 2rem; height: 2rem;" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
+                        <path d="M11 10L7.5 14L11 18M17 10L20.5 14L17 18M15 8.5L13 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="es-brand-title" style="font-size: 1.125rem;">{{ $brandName }}</span>
+                </div>
+            @endif
 
-            <span class="es-auth-badge">{{ $plugin->getBrandSubtitle() }}</span>
+            @if (filled($plugin->getBrandSubtitle()))
+                <span class="es-auth-badge">{{ $plugin->getBrandSubtitle() }}</span>
+            @endif
         </div>
 
         <div class="es-auth-z es-auth-hero">
@@ -50,10 +62,12 @@
     {{-- Right Login Form Panel --}}
     <main class="es-auth-main">
         <div class="es-auth-topbar">
-            <a href="{{ $backHomeUrl }}" class="es-auth-back">
-                <x-heroicon-m-arrow-left style="width: 1rem; height: 1rem;" />
-                <span>{{ $backHomeLabel }}</span>
-            </a>
+            @if (filled($backHomeUrl))
+                <a href="{{ $backHomeUrl }}" class="es-auth-back">
+                    <x-heroicon-m-arrow-left style="width: 1rem; height: 1rem;" />
+                    <span>{{ $backHomeLabel }}</span>
+                </a>
+            @endif
         </div>
 
         <div class="es-auth-card-wrap">

@@ -378,6 +378,7 @@ html.fi.dark body.fi-body {
         margin-inline-start: 0 !important;
         display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 0.75rem;
     }
 
@@ -591,11 +592,6 @@ html.dark .fi-global-search-field .fi-input-wrp {
 }
 
 @media (min-width: 768px) {
-    .fi-topbar .fi-user-menu {
-        padding-inline-start: 0.75rem;
-        border-inline-start: 1px solid #e7e5e4;
-    }
-
     .fi-topbar .fi-user-menu-trigger {
         padding: 0.25rem 0.5rem 0.25rem 0.375rem;
     }
@@ -643,10 +639,6 @@ html.dark .fi-global-search-field .fi-input-wrp {
         color: var(--sc-cobalt);
         transform: translateY(1px);
     }
-}
-
-html.dark .fi-topbar .fi-user-menu {
-    border-inline-start-color: #292524;
 }
 
 html.dark .fi-topbar .fi-user-menu-trigger:hover {
